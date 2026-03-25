@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СпортМаг</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=ваш_API_ключ&lang=ru_RU" type="text/javascript"></script>
+</head>
+<body>
+    <header>
+        <div class="width-container">
+            <div class="container">
+                <div class="logo">
+                    <a href="#" onclick="showSection('home')">🏆 СПОРТМАГ</a>
+                </div>
+
+                <div class="global-search">
+                    <input type="text" id="globalSearchInput" placeholder="Поиск товаров...">
+                    <button class="btn-small" onclick="globalSearch()">🔍</button>
+                </div>
+
+                <input type="checkbox" id="menu-toggle" class="menu-toggle">
+                <label for="menu-toggle" class="burger-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </label>
+                <nav class="main-nav">
+                    <ul class="menu">
+                        <li class="menu-item"><a href="#" onclick="showSection('home'); return false;">Главная</a></li>
+                        <li class="menu-item"><a href="#" onclick="showSection('catalog'); return false;">Каталог</a></li>
+                        <li class="menu-item"><a href="#" onclick="showSection('about'); return false;">О нас</a></li>
+                        <li class="menu-item"><a href="#" onclick="showSection('contacts'); return false;">Контакты</a></li>
+                        <li class="menu-item"><a href="#" onclick="showSection('payment'); return false;">Оплата</a></li>
+                        <li class="menu-item"><a href="#" onclick="showSection('faq'); return false;">FAQ</a></li>
+                        <li class="menu-item"><a href="#" onclick="handleAccountClick(); return false;">Аккаунт</a></li>
+                        <li class="menu-item"><a href="#" onclick="showSection('cart'); return false;">Корзина (<span id="cart-count">0</span>)</a></li>
+                    </ul>
+                </nav>
+                <label for="menu-toggle" class="menu-overlay"></label>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="section active">
+            <div class="width-container">
+                <h1>Добро пожаловать в СпортМаг!</h1>
+                <p>Лучшие спортивные товары по доступным ценам. Широкий ассортимент для профессионалов и любителей.</p>
+                <button class="btn" onclick="showSection('catalog')">Перейти в каталог</button>
+
+                <div id="random-products" class="product-grid">
+                </div>
+            </div>
+        </section>
+
+        <!-- О нас -->
+        <section id="about" class="section">
+			<div class="width-container">
+			<h1>О нас</h1>
+				<div style="display: flex; gap: 30px; flex-wrap: wrap; align-items: center;">
+					<div style="flex: 1;">
+						<p>СпортМаг — это команда энтузиастов, объединённых любовью к спорту. Мы предлагаем только качественные товары от проверенных брендов. Наша цель — сделать спорт доступным для каждого. Работаем с 2015 года, тысячи довольных клиентов по всей России.</p>
+						<p>Мы находимся в Рязани, но доставляем заказы по всей стране и за её пределы. Наш магазин — это не просто точка продаж, это место встречи единомышленников. Мы регулярно проводим спортивные мероприятия и мастер-классы.</p>
+						<p>Приходите к нам за качественным инвентарём и хорошим настроением!</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+        <section id="contacts" class="section">
+            <div class="width-container">
+                <h1>Контакты</h1>
+                <p><strong>Телефоны:</strong> +7 (123) 456-78-90, +7 (987) 654-32-10</p>
+                <p><strong>Email:</strong> info@sportmag.ru</p>
+                <p><strong>Адрес офиса:</strong> г. Рязань, Соборная площадь, 1</p>
+                
+                <h2>Напишите нам</h2>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label for="contact-name">Ваше имя</label>
+                        <input type="text" id="contact-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Ваш Email</label>
+                        <input type="email" id="contact-email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-message">Сообщение</label>
+                        <textarea id="contact-message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить</button>
+                </form>
+
+                <h2 style="margin-top: 40px;">Мы на карте</h2>
+                <div class="map_yandex" id="mapPreview" onclick="showMapModal()">
+                    <p>Нажмите, чтобы открыть карту</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="payment" class="section">
+            <div class="width-container">
+                <h1>Оплата и доставка</h1>
+                <h2>Стоимость доставки</h2>
+                <table class="delivery-table">
+                    <tr><th>Регион</th><th>Стоимость</th><th>Сроки</th></tr>
+                    <tr><td>Москва, Санкт-Петербург</td><td>300 ₽</td><td>1-2 дня</td></tr>
+                    <tr><td>Другие города РФ</td><td>500 ₽</td><td>3-7 дней</td></tr>
+                    <tr><td>За границу (СНГ)</td><td>1500 ₽</td><td>7-14 дней</td></tr>
+                </table>
+                <p>При заказе от 5000 ₽ доставка по РФ бесплатно.</p>
+                <h2>Способы оплаты</h2>
+                <ul>
+                    <li>Банковские карты (Visa, Mastercard, МИР)</li>
+                    <li>Яндекс.Деньги</li>
+                    <li>Наличные при получении</li>
+                    <li>Безналичный расчёт для организаций</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="faq" class="section">
+            <div class="width-container">
+                <h1>Часто задаваемые вопросы</h1>
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <button class="faq-question">Почему одно и тоже стоит у разных брендов по разному?</button>
+                        <div class="faq-answer">Цена зависит от используемых материалов, технологий производства и раскрученности бренда. Мы стараемся предлагать оптимальное соотношение цены и качества.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">У вас оригинальный товар?</button>
+                        <div class="faq-answer">Да, мы работаем напрямую с официальными дистрибьюторами, поэтому гарантируем 100% оригинальность всей продукции.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">На какую сумму мне нужно купить товара, чтобы была скидка 15%?</button>
+                        <div class="faq-answer">Скидка 15% предоставляется при сумме заказа от 10 000 рублей. Скидки суммируются с другими акциями.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Когда появится в наличии этот товар?</button>
+                        <div class="faq-answer">Информация о поступлении отображается на карточке товара. Вы можете подписаться на уведомление о появлении.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Предоставляете ли вы скидку на первую покупку?</button>
+                        <div class="faq-answer">Да, всем новым клиентам мы дарим скидку 5% на первый заказ. Для этого зарегистрируйтесь и примените промокод WELCOME5 при оформлении.</div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">Есть ли у вас гарантия на продукцию?</button>
+                        <div class="faq-answer">На все товары предоставляется гарантия от 6 до 24 месяцев в зависимости от категории. Подробнее — в гарантийном талоне.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="section">
+            <div class="width-container">
+                <h1>Каталог товаров</h1>
+                <div id="categoryTabs" style="margin-bottom: 20px;">
+                </div>
+                <div id="productList" class="product-grid">
+                </div>
+            </div>
+        </section>
+
+        <section id="account" class="section">
+            <div class="width-container">
+                <h1>Личный кабинет</h1>
+                <div id="accountInfo" style="display: none;">
+                    <p>Добро пожаловать, <span id="userName"></span>!</p>
+                    <button class="btn" onclick="logout()">Выйти</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="cart" class="section">
+            <div class="width-container">
+                <h1>Корзина</h1>
+                <div id="cartItems"></div>
+                <div id="cartTotal" style="font-size: 1.5rem; font-weight: bold; margin: 20px 0;"></div>
+                <button class="btn" onclick="showSection('checkout')">Оформить заказ</button>
+            </div>
+        </section>
+
+        <section id="checkout" class="section">
+            <div class="width-container">
+                <h1>Оформление заказа</h1>
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="checkout-name">Имя</label>
+                        <input type="text" id="checkout-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-phone">Телефон</label>
+                        <input type="tel" id="checkout-phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-address">Адрес доставки</label>
+                        <textarea id="checkout-address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkout-payment">Способ оплаты</label>
+                        <select id="checkout-payment">
+                            <option>Картой онлайн</option>
+                            <option>Наличными при получении</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn">Подтвердить заказ</button>
+                </form>
+            </div>
+        </section>
+
+        <div id="mapModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeMapModal()">&times;</span>
+                <div id="map" style="width: 100%; height: 450px;"></div>
+            </div>
+        </div>
+
+        <div id="authModal" class="modal">
+            <div class="modal-content" style="max-width: 400px;">
+                <span class="close" onclick="closeAuthModal()">&times;</span>
+                <div id="authModalBody">
+                </div>
+            </div>
+        </div>
+
+        <div id="cookieBanner" class="cookie-banner">
+            <p>Мы используем куки для улучшения работы сайта. Продолжая использование, вы соглашаетесь с этим.</p>
+            <button class="btn btn-small" onclick="acceptCookie()">Принять</button>
+            <button class="btn btn-small" onclick="denyCookie()">Отклонить</button>
+        </div>
+		
+<div id="productModal" class="modal">
+    <div class="modal-content" style="max-width: 800px;">
+        <span class="close" onclick="closeProductModal()">&times;</span>
+        <div id="productModalBody">
+        </div>
+    </div>
+</div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
